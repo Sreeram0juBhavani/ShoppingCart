@@ -1,18 +1,20 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { BrowserRouter, Routes, Route } from 'react-router'
 import './App.css'
 import { Navbar } from './components/Navbar'
 import { Home } from './pages/Home'
+import { ProductDetails } from './pages/ProductDetails'
 
 function App() {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-      <Navbar />
-      <Home />
+      <BrowserRouter>
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+        </Routes>
+      </BrowserRouter>
     </>
   )
 }
