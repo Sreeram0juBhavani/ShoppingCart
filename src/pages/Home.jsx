@@ -55,7 +55,11 @@ export const Home = () => {
                 {products.map((product) => {
                     return (
                         <div key={product.id} className="col-12 col-sm-6 col-md-4 col-lg-3">
-                            <ProductCard image={product.image} title={product.title} price={product.price} id={product.id} />
+                            <ProductCard
+                                image={product.image}
+                                title={product.title}
+                                price={product.price}
+                                id={product.id} />
                         </div>
                     )
                 })}

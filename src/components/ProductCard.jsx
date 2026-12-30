@@ -1,9 +1,32 @@
 import { useNavigate, Link } from 'react-router'
+import { useContext } from 'react'
+import { cartContext } from '../Context/CartContext'
 export const ProductCard = ({ image, title, price, id }) => {
+    const { cartItems, setCartItems } = useContext(cartContext);
+    // console.log(cartItems);
     const navigate = useNavigate();
     const handleAddToCart = () => {
-        // Implementation for adding to cart
-        navigate('/cart');
+        setCartItems((cartItems) => {
+            const existingItem = cartItems.find(
+                (item) => item.id === id
+            )
+            if (existingItem) {
+
+                return cartItems.map((item) => {
+                    return item.id === id ? { ...item, quantity: item.quantity + 1 } : item
+                })
+
+
+            }
+            return [...cartItems, {
+                id,
+                image,
+                title,
+                price,
+                quantity: 1
+            }]
+        })
+
     }
     return (
         <div className="card h-100 p-3 bg-light">
